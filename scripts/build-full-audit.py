@@ -17,6 +17,7 @@ MODULES = [
     ("secrets-audit", "MODULE 1: SECRETS"),
     ("auth-access-audit", "MODULE 2: AUTHENTICATION AND ACCESS CONTROL"),
     ("ai-app-audit", "MODULE 3: AI / LLM FEATURES (only if the project uses an LLM)"),
+    ("supply-chain-audit", "MODULE 4: SUPPLY CHAIN (dependencies, CI, containers)"),
 ]
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -45,7 +46,7 @@ prompt = "\n\n".join([head, *sections, tail]) + "\n"
 if "```" in prompt:
     sys.exit("The combined prompt must not contain triple backticks.")
 
-(root / "prompts" / "full-audit.md").write_text(prompt, encoding="utf-8")
+(root / "prompts" / "full-audit.md").write_text(prompt, encoding="utf-8", newline="\n")
 
 START, END = "<!-- PROMPT:START -->", "<!-- PROMPT:END -->"
 readme = root / "README.md"
@@ -53,6 +54,6 @@ text = readme.read_text(encoding="utf-8")
 if START not in text or END not in text:
     sys.exit("README.md is missing the PROMPT:START / PROMPT:END markers.")
 block = f"{START}\n````text\n{prompt.strip()}\n````\n{END}"
-readme.write_text(re.sub(re.escape(START) + ".*?" + re.escape(END), lambda m: block, text, flags=re.S), encoding="utf-8")
+readme.write_text(re.sub(re.escape(START) + ".*?" + re.escape(END), lambda m: block, text, flags=re.S), encoding="utf-8", newline="\n")
 
 print(f"prompts/full-audit.md and README.md updated ({len(prompt.splitlines())} lines).")
