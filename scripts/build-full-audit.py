@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds prompts/full-audit.md and updates the README from the module repos.
 
-The checks live in the module repos (secrets-audit, auth-access-audit, ai-app-audit, supply-chain-audit, injection-audit).
+The checks live in the module repos (secrets-audit, auth-access-audit, ai-app-audit, supply-chain-audit, injection-audit, business-logic-audit).
 This script copies their "STEP 2: CHECKS" sections between prompts/parts/head.md and
 prompts/parts/tail.md, so the combined prompt never drifts from the originals.
 
@@ -19,6 +19,7 @@ MODULES = [
     ("ai-app-audit", "MODULE 3: AI / LLM FEATURES (only if the project uses an LLM)"),
     ("supply-chain-audit", "MODULE 4: SUPPLY CHAIN (dependencies, CI, containers)"),
     ("injection-audit", "MODULE 5: INJECTION AND UNSAFE INPUT (queries, commands, pages, files, URLs)"),
+    ("business-logic-audit", "MODULE 6: BUSINESS LOGIC (prices, coupons, races, workflows, payments, limits)"),
 ]
 
 root = pathlib.Path(__file__).resolve().parent.parent
